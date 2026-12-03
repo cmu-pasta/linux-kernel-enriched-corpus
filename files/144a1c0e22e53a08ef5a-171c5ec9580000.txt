@@ -1,0 +1,16 @@
+# https://syzkaller.appspot.com/bug?id=0f7d1d1fcfbb716eeab26639419af0b54febd404
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":4,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+mkdirat(0xffffffffffffff9c, &(0x7f0000000000)='./config\x00', 0x1ff)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000100)='./dev\x00', 0x1ff)
+mkdirat(0xffffffffffffff9c, 0x0, 0x1ff)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000240)='./config/nullb/nullb1/power\x00', 0x1, 0x0)
+write(r0, &(0x7f0000000280)='1\n\x00', 0x2)
+close(r0)
+r1 = openat(0xffffffffffffff9c, &(0x7f0000000380)='./cgroup.net/blkio.throttle.write_iops_device\x00', 0x1, 0x0)
+write(r1, &(0x7f0000000460), 0x0)
+write(r1, &(0x7f0000000480)='252:0 1\n\x00', 0x8)
+write(r1, &(0x7f0000000520)='250:1 1\n\x00', 0x8)
+openat(0xffffffffffffff9c, &(0x7f0000000740)='./dev/nullb1\x00', 0x4002, 0x0)
+r2 = openat(0xffffffffffffff9c, &(0x7f0000000a00)='./config/nullb/nullb1/power\x00', 0x1, 0x0)
+write(r2, &(0x7f0000000a40), 0x0)

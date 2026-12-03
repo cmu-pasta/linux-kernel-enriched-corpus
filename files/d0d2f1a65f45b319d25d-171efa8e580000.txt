@@ -1,0 +1,5 @@
+# https://syzkaller.appspot.com/bug?id=c57cc04f82dbaf976600b326492cf77477e5c994
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":5,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"close_fds":true,"vhci":true,"wifi":true,"sysctl":true,"callcomments":true}
+socketpair$unix(0x1, 0x5, 0x0, &(0x7f0000000480)={0xffffffffffffffff, <r0=>0xffffffffffffffff})
+ioctl$sock_SIOCETHTOOL(r0, 0x89f6, &(0x7f00000004c0)={'bridge0\x00', &(0x7f0000000500)=@ethtool_regs={0x4, 0x0, 0x1d, "2a161d2d71db37f20a8f1597f02515fcead4e1f5cad54790db5c4e0999"}})

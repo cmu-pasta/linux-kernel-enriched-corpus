@@ -1,0 +1,15 @@
+# https://syzkaller.appspot.com/bug?id=0f7d1d1fcfbb716eeab26639419af0b54febd404
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":4,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+ioctl$VIDIOC_S_TUNER(0xffffffffffffffff, 0x4054561e, 0x0)
+r0 = syz_open_procfs(0x0, &(0x7f0000000140)='net/fib_triestat\x00')
+preadv(r0, &(0x7f0000000540)=[{&(0x7f0000000040)=""/208, 0xd0}], 0x1, 0x2a, 0xd)
+mkdirat$cgroup_root(0xffffffffffffff9c, &(0x7f0000000000)='./cgroup.net/syz1\x00', 0x1ff)
+r1 = openat$cgroup_root(0xffffffffffffff9c, &(0x7f0000000000), 0x200002, 0x0)
+r2 = openat$cgroup_int(r1, &(0x7f00000002c0)='blkio.throttle.write_iops_device\x00', 0x2, 0x0)
+ioctl$TUNGETVNETLE(r0, 0x800454dd, &(0x7f0000000180))
+mkdirat$cgroup_root(0xffffffffffffff9c, &(0x7f0000000000)='./cgroup.net/syz1\x00', 0x1ff) (async)
+openat$cgroup_root(0xffffffffffffff9c, &(0x7f0000000000), 0x200002, 0x0) (async)
+openat$cgroup_int(r1, &(0x7f00000002c0)='blkio.throttle.write_iops_device\x00', 0x2, 0x0) (async)
+write$cgroup_subtree(r2, &(0x7f00000000c0)=ANY=[], 0x6a)
+ioctl$TUNGETVNETLE(r0, 0x800454dd, 0x0) (async)
