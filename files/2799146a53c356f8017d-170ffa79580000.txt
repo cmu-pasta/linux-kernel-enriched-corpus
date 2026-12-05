@@ -1,0 +1,12 @@
+# https://syzkaller.appspot.com/bug?id=3e7688aac5c8ea62f595013f75edb8ddfcedd5e0
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":1,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"callcomments":true}
+mkdirat(0xffffffffffffff9c, &(0x7f0000000080)='./my_configfs\x00', 0x1ff)
+mount(0x0, &(0x7f00000000c0)='./my_configfs\x00', &(0x7f0000000100)='configfs\x00', 0x0, 0x0)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000140)='./my_configfs/usb_gadget/g1\x00', 0x1ff)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000280)='./my_configfs/usb_gadget/g1/functions/tcm.usb0\x00', 0x1ff)
+mkdirat(0xffffffffffffff9c, &(0x7f00000002c0)='./my_configfs/target/usb_gadget\x00', 0x1ff)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000300)='./my_configfs/target/usb_gadget/naa.1234567890abcdef\x00', 0x1ff)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000340)='./my_configfs/target/usb_gadget/naa.1234567890abcdef/tpgt_1\x00', 0x1ff)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000700)='./my_configfs/usb_gadget/g1/configs/c.1\x00', 0x1ff)
+symlinkat(&(0x7f0000000740)='./my_configfs/usb_gadget/g1/functions/tcm.usb0\x00', 0xffffffffffffff9c, &(0x7f0000000780)='./my_configfs/usb_gadget/g1/configs/c.1/tcm.usb0\x00')
