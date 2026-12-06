@@ -1,0 +1,13 @@
+# https://syzkaller.appspot.com/bug?id=9b2db561e8180e535c1deb48190c37b0a7d141dc
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":4,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"callcomments":true}
+r0 = openat$kvm(0xffffffffffffff9c, &(0x7f0000000100), 0x0, 0x0)
+r1 = ioctl$KVM_CREATE_VM(r0, 0xae01, 0x0)
+ioctl$KVM_CAP_DIRTY_LOG_RING(r1, 0x4068aea3, &(0x7f0000000140)={0xc0, 0x0, 0x4000})
+r2 = syz_kvm_setup_syzos_vm$x86(r1, &(0x7f0000c00000/0x400000)=nil)
+r3 = syz_kvm_add_vcpu$x86(r2, &(0x7f00000001c0)={0x0, &(0x7f0000000200)=[@enable_nested={0x12c, 0x18}, @nested_create_vm={0x12d, 0x18}, @nested_load_code={0x12e, 0x19, {0x0, "f4"}}, @nested_vmlaunch={0x12f, 0x18}, @memwrite={0x6e, 0x30, {0x41000, 0x0, 0x1, 0x8}}, @memwrite={0x6e, 0x30, {0x41000, 0x1000, 0x1, 0x8}}], 0xc1})
+r4 = mmap$KVM_DIRTY_RING(&(0x7f0000010000/0x4000)=nil, 0x4000, 0x3, 0x11, r3, 0x40000)
+ioctl$KVM_RUN(r3, 0xae80, 0x0)
+ioctl$KVM_RUN(r3, 0xae80, 0x0)
+syz_memcpy_off$KVM_DIRTY_GFN(r4, 0x0, &(0x7f0000000300)=[{0x2, 0x6}, {0x2, 0x6, 0x1}], 0x0, 0x20)
+ioctl$KVM_RESET_DIRTY_RINGS(r1, 0xaec7)
