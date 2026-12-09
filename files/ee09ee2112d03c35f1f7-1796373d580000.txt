@@ -1,0 +1,7 @@
+# https://syzkaller.appspot.com/bug?id=2d418585bf7d95a6cbc89c79f4f228e06c0ffb1e
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"procs":1,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"callcomments":true}
+mkdirat(0xffffffffffffff9c, &(0x7f0000000580)='./sys\x00', 0x1ff)
+mount(0x0, &(0x7f00000005c0)='./sys\x00', &(0x7f0000000600)='sysfs\x00', 0x0, 0x0)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000680)='./sys/module/phram/parameters/phram\x00', 0x1, 0x0)
+write(r0, &(0x7f00000006c0)='test,0x0000000000000000,0x1000', 0x1e)
