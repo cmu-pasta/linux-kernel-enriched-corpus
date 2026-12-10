@@ -1,0 +1,11 @@
+# https://syzkaller.appspot.com/bug?id=2b44c16c8418aea7a029242a0d84b13cb1373a0b
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":4,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"tmpdir":true,"callcomments":true}
+mkdirat(0xffffffffffffff9c, &(0x7f00000000c0)='./file0\x00', 0x1c0)
+r0 = openat$fuse(0xffffffffffffff9c, &(0x7f0000000440), 0x2, 0x0)
+mount$fuse(0x0, &(0x7f0000000480)='./file0\x00', &(0x7f00000004c0), 0x0, &(0x7f0000000540)=ANY=[@ANYBLOB='fd=', @ANYRESHEX=r0, @ANYBLOB=',rootmode=00000000000000000040000,user_id=', @ANYRESDEC=0x0, @ANYBLOB=',group_id=', @ANYRESDEC=0x0])
+openat(0xffffffffffffff9c, &(0x7f0000004800)='./file0/file0\x00', 0x42, 0x0)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000200)='./sys\x00', 0x1ff)
+mount(0x0, &(0x7f0000000280)='./sys\x00', &(0x7f00000002c0)='sysfs\x00', 0x0, 0x0)
+r1 = openat(0xffffffffffffff9c, &(0x7f0000000440)='./sys/power/state\x00', 0x1, 0x0)
+write(r1, &(0x7f0000000480)='mem', 0x3)
