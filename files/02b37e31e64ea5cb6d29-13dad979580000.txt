@@ -1,0 +1,10 @@
+# https://syzkaller.appspot.com/bug?id=11c50242b350e92e4d1e8ab042997a8ed55d1dc1
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":5,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"ieee802154":true,"tmpdir":true,"callcomments":true}
+prlimit64(0x0, 0xe, 0x0, 0x0)
+getpgrp(0x0)
+read$msr(0xffffffffffffffff, 0x0, 0x0)
+r0 = openat$loop_ctrl(0xffffff9c, &(0x7f0000000100), 0x0, 0x0)
+r1 = ioctl$LOOP_CTL_GET_FREE(r0, 0x4c82)
+ioctl$LOOP_CTL_REMOVE(r0, 0x4c81, r1)
+bpf$PROG_LOAD(0x5, 0x0, 0x0)

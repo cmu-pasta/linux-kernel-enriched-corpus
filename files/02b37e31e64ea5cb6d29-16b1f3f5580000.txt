@@ -1,0 +1,20 @@
+# https://syzkaller.appspot.com/bug?id=11c50242b350e92e4d1e8ab042997a8ed55d1dc1
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":1,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+r0 = syz_init_net_socket$nl_generic(0x10, 0x3, 0x10)
+sendmsg$NFT_BATCH(0xffffffffffffffff, &(0x7f00000002c0)={0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x8000}, 0x20040010)
+r1 = syz_init_net_socket$nl_generic(0x10, 0x3, 0x10)
+r2 = syz_genetlink_get_family_id$nbd(&(0x7f00000000c0), 0xffffffffffffffff)
+sendmsg$NBD_CMD_CONNECT(r1, &(0x7f0000000240)={0x0, 0x0, &(0x7f0000000000)={&(0x7f00000003c0)=ANY=[@ANYBLOB='h\x00\x00\x00', @ANYRES16=r2, @ANYBLOB="010000000000000000000100000008000100400000000c000200700f0000000000000c00060003000000000000000a000a00272d5d29212b0000140007"], 0x6c}}, 0x0)
+syz_genetlink_get_family_id$netlbl_unlabel(&(0x7f0000000000), r0)
+r3 = accept(0xffffffffffffffff, 0x0, 0x0)
+sendmsg$NL80211_CMD_GET_SCAN(r3, &(0x7f0000000540)={&(0x7f0000000440)={0x10, 0x0, 0x0, 0x40}, 0xc, &(0x7f0000000500)={&(0x7f00000004c0)={0x14, 0x0, 0x20, 0x70bd2b, 0x25dfdbfb, {{}, {@void, @void}}, ["", "", ""]}, 0x14}, 0x1, 0x0, 0x0, 0x20002060}, 0x40001)
+sendmsg$NLBL_UNLABEL_C_STATICADDDEF(r0, 0x0, 0x0)
+r4 = socket$nl_generic(0x10, 0x3, 0x10)
+syz_genetlink_get_family_id$tipc2(&(0x7f0000000000), r4)
+sendmsg$TIPC_NL_BEARER_ENABLE(r4, 0x0, 0x0)
+r5 = socket$nl_route(0x10, 0x3, 0x0)
+r6 = socket$packet(0x11, 0x3, 0x300)
+setsockopt$sock_attach_bpf(r6, 0x1, 0x32, &(0x7f0000000000), 0x4)
+sendmsg$nl_route_sched(r5, &(0x7f0000001000)={0x0, 0x0, &(0x7f0000000000)={0x0}}, 0x0)
+sendmsg$nl_route_sched(r5, 0x0, 0x48040)

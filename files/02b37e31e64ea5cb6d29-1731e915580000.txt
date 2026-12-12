@@ -1,0 +1,20 @@
+# https://syzkaller.appspot.com/bug?id=11c50242b350e92e4d1e8ab042997a8ed55d1dc1
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":1,"slowdown":1,"sandbox":"none","sandbox_arg":0,"cgroups":true,"binfmt_misc":true,"close_fds":true,"wifi":true,"tmpdir":true,"segv":true,"callcomments":true}
+sendmsg$IPSET_CMD_CREATE(0xffffffffffffffff, 0x0, 0x0)
+sendmsg$nl_route_sched(0xffffffffffffffff, 0x0, 0x24048058)
+socket(0x10, 0x803, 0x0)
+close(0x3)
+r0 = socket(0x2, 0x80805, 0x0)
+shutdown(0xffffffffffffffff, 0x0)
+getsockopt$inet_sctp6_SCTP_PRIMARY_ADDR(0xffffffffffffffff, 0x84, 0x7a, 0x0, &(0x7f0000000040))
+sendmmsg$inet_sctp(r0, &(0x7f00000032c0)=[{0x0, 0x0, 0x0, 0x0, 0x0, 0x30}], 0x1, 0x0)
+setsockopt$inet_sctp6_SCTP_AUTH_DEACTIVATE_KEY(0xffffffffffffffff, 0x84, 0x23, 0x0, 0x0)
+sendmsg$NFT_BATCH(0xffffffffffffffff, &(0x7f00000000c0)={0x0, 0x0, 0x0, 0x1, 0x0, 0x0, 0x4000}, 0x0)
+socket$nl_route(0x10, 0x3, 0x0)
+socket$igmp(0x2, 0x3, 0x2)
+syz_genetlink_get_family_id$mptcp(0x0, 0xffffffffffffffff)
+openat$cgroup_ro(0xffffffffffffff9c, 0x0, 0x275a, 0x0)
+r1 = syz_init_net_socket$nl_generic(0x10, 0x3, 0x10)
+r2 = syz_genetlink_get_family_id$nbd(&(0x7f00000000c0), 0xffffffffffffffff)
+sendmsg$NBD_CMD_CONNECT(r1, &(0x7f0000000240)={0x0, 0x0, &(0x7f0000000000)={&(0x7f00000003c0)=ANY=[@ANYBLOB='h\x00\x00\x00', @ANYRES16=r2, @ANYBLOB="010000000000000000000100000008000100400000000c000200700f0000000000000c00060003000000000000000a000a00272d5d29212b0000140007"], 0x6c}}, 0x0)
