@@ -1,0 +1,6 @@
+# https://syzkaller.appspot.com/bug?id=aeb3b5af537aba8d9002db4b2098c09b5cb6098f
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":5,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"callcomments":true}
+syz_usb_connect(0x3, 0x4e, &(0x7f0000000080)=ANY=[@ANYBLOB="92010002000000401107500500000102030109023c0001010080320904000006ffffff0007058e0200020007050e02000200070501020002000705030200020007058d0200020007050d020002"], 0x0)
+syz_open_dev$char_usb(0xc, 0xb4, 0x0) (fail_nth: 5)
+syz_open_dev$char_usb(0xc, 0xb4, 0x0)

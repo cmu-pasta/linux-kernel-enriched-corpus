@@ -1,0 +1,9 @@
+# https://syzkaller.appspot.com/bug?id=21b568a338b9c418c40ac4d9a150aeedeb4f7350
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":1,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"segv":true,"callcomments":true}
+syz_mount_image$fuse(0x0, &(0x7f00000003c0)='./myconfig\x00', 0x81000, 0x0, 0xfc, 0x0, 0x0)
+mount(0x0, &(0x7f0000000280)='./myconfig\x00', &(0x7f00000002c0)='configfs\x00', 0x0, 0x0)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000300)='./myconfig/usb_gadget/g1\x00', 0x1ff)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000480)='./myconfig/usb_gadget/g1/functions/uac2.usb0\x00', 0x1ff)
+r0 = openat(0xffffffffffffff9c, &(0x7f00000004c0)='./myconfig/usb_gadget/g1/functions/uac2.usb0/p_srate\x00', 0x1, 0x0)
+write(r0, &(0x7f0000000340)="34343130302c34383030bd195ca7379dda9ad6f511c8302c3838fa52056fbb9b6ef651cd0f6f87bf15a8dc1d23ab3d32773d571fd4304aadad37f99a8833992ca9c59f29dd1d37401f7400"/85, 0x55)
