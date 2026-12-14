@@ -1,0 +1,5 @@
+# https://syzkaller.appspot.com/bug?id=3e480342559159c63bf9c206de187dcaa67b25c9
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":5,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"callcomments":true}
+syz_usb_connect(0x0, 0x47, &(0x7f0000000100)=ANY=[@ANYBLOB="12010002ff0000405e04750700010102000109023500010100a0320904000005ff0000000705810200020007058202000200070583020002000705840200020007058602000200"], 0x0)
+ioctl(0xffffffffffffffff, 0xc058560f, 0x0)
