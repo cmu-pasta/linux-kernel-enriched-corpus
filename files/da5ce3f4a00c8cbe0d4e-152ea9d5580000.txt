@@ -1,0 +1,14 @@
+# https://syzkaller.appspot.com/bug?id=37bea0900783dfb33609c07b555330ffe7949080
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":1,"slowdown":1,"sandbox":"","sandbox_arg":0,"leak":true,"close_fds":false,"callcomments":true}
+mkdirat(0xffffffffffffff9c, &(0x7f0000000180)='./config\x00', 0x1ff)
+mount(0x0, &(0x7f00000001c0)='./config\x00', &(0x7f0000000300)='configfs\x00', 0x0, 0x0)
+mkdirat(0xffffffffffffff9c, &(0x7f00000003c0)='./config/usb_gadget/g1/functions/uac2.0\x00', 0x1ff)
+symlinkat(&(0x7f0000000440)='./config/usb_gadget/g1/functions/uac2.0\x00', 0xffffffffffffff9c, &(0x7f0000000500)='./config/usb_gadget/g1/configs/c.1/uac2.0\x00')
+mkdirat(0xffffffffffffff9c, &(0x7f00000000c0)='./config/usb_gadget/g1\x00', 0x1f7)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000100)='./config/usb_gadget/g1/configs/c.1\x00', 0x1ff)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000140)='./config/usb_gadget/g1/functions/uac2.usb0\x00', 0x1ff)
+symlinkat(&(0x7f0000000180)='./config/usb_gadget/g1/functions/uac2.usb0\x00', 0xffffffffffffff9c, &(0x7f00000001c0)='./config/usb_gadget/g1/configs/c.1/uac2.usb0\x00')
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000200)='./config/usb_gadget/g1/UDC\x00', 0x1, 0x0)
+write(r0, &(0x7f0000000240)='usbip-vudc.0', 0xc)
+write(r0, &(0x7f0000000380)='\n', 0x1)

@@ -1,0 +1,16 @@
+# https://syzkaller.appspot.com/bug?id=7ff9ecedc0e13d6ebe86eafb53e3c14a3e39d24e
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":5,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+mkdirat(0xffffffffffffff9c, &(0x7f0000000140)='./proc\x00', 0x1ff)
+mount(0x0, &(0x7f0000000240)='./proc\x00', &(0x7f0000000500)='proc\x00', 0x4000, 0x0)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000540)='./proc/thread-self/fail-nth\x00', 0x2, 0x0)
+write(r0, &(0x7f0000000580)='270', 0x3)
+mkdirat(0xffffffffffffff9c, &(0x7f00000005c0)='./config\x00', 0x1ff)
+mount(0x0, &(0x7f0000000600)='./config\x00', &(0x7f0000000640)='configfs\x00', 0x0, 0x0)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000680)='./config/usb_gadget/g1\x00', 0x1ff)
+mkdirat(0xffffffffffffff9c, &(0x7f00000006c0)='./config/usb_gadget/g1/functions/ecm.usb0\x00', 0x1ff)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000700)='./config/usb_gadget/g1/configs/c.1\x00', 0x1ff)
+symlinkat(&(0x7f0000000740)='./config/usb_gadget/g1/functions/ecm.usb0\x00', 0xffffffffffffff9c, &(0x7f0000000780)='./config/usb_gadget/g1/configs/c.1/ecm.usb0\x00')
+r1 = openat(0xffffffffffffff9c, &(0x7f0000002e00)='./config/usb_gadget/g1/UDC\x00', 0x1, 0x0)
+write(r1, &(0x7f0000002e40)='dummy_udc.0', 0xb)
+sendfile(0xffffffffffffffff, 0xffffffffffffffff, &(0x7f0000002c40)=0x2eb4, 0x2000007ff)
