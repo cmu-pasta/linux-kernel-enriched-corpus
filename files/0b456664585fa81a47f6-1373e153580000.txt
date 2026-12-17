@@ -1,0 +1,9 @@
+# https://syzkaller.appspot.com/bug?id=1d1889e2e5c1ed8ec284f0a734488a057c91acbc
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":1,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"callcomments":true}
+r0 = syz_usb_connect(0x0, 0x39, &(0x7f0000000000)=ANY=[@ANYBLOB="1201000200000040d118af1e0000010203010902270001010080fa0904000003ffffff00070581020002000705820200020007050302"], 0x0)
+syz_usb_ep_write(r0, 0x3, 0x8, &(0x7f0000000040)="030000ff7f010000")
+syz_usb_control_io$cdc_ecm(r0, 0x0, &(0x7f0000000080)={0x1c, &(0x7f00000000c0)={0x20, 0x18, 0x2, "0200"}, 0x0, 0x0})
+syz_usb_control_io$lan78xx(r0, 0x0, 0x0)
+syz_usb_control_io$uac1(r0, 0x0, 0x0)
+syz_usb_ep_write$ath9k_ep1(r0, 0x82, 0x4, &(0x7f00000001c0)={[{}]})

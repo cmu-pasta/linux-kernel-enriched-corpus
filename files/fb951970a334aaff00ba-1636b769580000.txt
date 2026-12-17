@@ -1,0 +1,9 @@
+# https://syzkaller.appspot.com/bug?id=c7c429f6851638ece81338f90c5b29ac9c0dea1f
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":1,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"callcomments":true}
+r0 = syz_usb_connect$hid(0x0, 0x34, &(0x7f0000000000)=ANY=[@ANYBLOB="120100020000004086800000000000000001090222000101008032090400000103000000092111010001224c0007058103"], 0x0)
+syz_usb_control_io$hid(r0, 0x0, 0x0) (async)
+syz_usb_control_io$hid(r0, &(0x7f0000000100)={0x24, 0x0, 0x0, &(0x7f0000000040)=ANY=[@ANYBLOB="00224c00000005200973a10185010a190315002505750025057508950a5304150025057518950181020a5404150025057508950181020a000000008000000095018102c0"], 0x0}, 0x0)
+syz_usb_control_io$hid(r0, 0x0, &(0x7f0000000580)={0x2c, 0x0, 0x0, 0x0, &(0x7f00000004c0)={0x20, 0x1, 0x3b, "01620acc338142388f0bb50a3cedffb4639be776056e02ef9d9a8d6453159d26adb6f8727bdee7a22aed4de0feef4c3c97be1f74d144111ffce2c8"}, 0x0})
+r1 = syz_open_dev$hiddev(&(0x7f0000000500), 0x0, 0x40200)
+ioctl$HIDIOCGUSAGE(r1, 0x501c4814, 0x0)
