@@ -1,0 +1,9 @@
+# https://syzkaller.appspot.com/bug?id=e8b203cb25e2abdf3af51e1ac4212861c9485c6a
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":4,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+mknodat$md(0xffffffffffffff9c, &(0x7f0000000800)='./md0\x00', 0x6180, 0x0)
+r0 = openat$md_node(0xffffffffffffff9c, &(0x7f0000000840)='./md0\x00', 0x2, 0x0)
+ioctl$SET_ARRAY_INFO(r0, 0x40480923, &(0x7f0000000240)={0xfffffffd, 0x1, 0x0, 0x40, 0x1, 0xb7e, 0x0, 0x43, 0x0, 0x1, 0x0, 0x20, 0x0, 0x0, 0x0, 0x0, 0x11, 0x1000})
+ioctl$ADD_NEW_DISK(r0, 0x40140921, &(0x7f0000000940)={0x3, {0x1, 0x1}, 0x1, 0x6})
+ioctl$RUN_ARRAY(r0, 0x400c0930, 0x0)
+ioctl$ADD_NEW_DISK(r0, 0x40140921, &(0x7f0000000bc0)={0x2, {0x1, 0x0}, 0x3, 0x40028})

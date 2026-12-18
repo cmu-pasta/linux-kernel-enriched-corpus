@@ -1,0 +1,6 @@
+# https://syzkaller.appspot.com/bug?id=2ebf6eaba3709f108f5d21cb830c861c75ec5ed5
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":5,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+r0 = openat$dm_control(0xffffffffffffff9c, &(0x7f0000000800), 0x2, 0x0)
+ioctl$DM_DEV_CREATE(r0, 0xc138fd03, &(0x7f0000000840)={0x4, 0x0, 0x0, 0x138, 0x138, 0x0, 0x0, 0x0, 0x0, 0x0, {<r1=>0x0, {'syz', 0x0, '2\x00'}, @uuid={'CRP-syz', 0x0, '1\x00'}}})
+ioctl$DM_TABLE_LOAD(r0, 0xc138fd09, &(0x7f00000000c0)={0x4, 0x0, 0x0, 0x1b0, 0x138, 0x100000, 0x0, 0xa0011, 0x0, 0x0, @by_dev={r1}, [@raid={0x0, 0x8, 0x0, 0x78, 'raid\x00', {'raid1', 0x20, '3 64 rebuild 0', 0x20, 0x2, [{0x20, @none, 0x20, @ram_num={'1:', 0x0}}, {0x20, @none, 0x20, @ram={'/dev/ram', 0x1}}]}}]})

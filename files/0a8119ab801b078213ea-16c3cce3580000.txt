@@ -1,0 +1,15 @@
+# https://syzkaller.appspot.com/bug?id=ac5ffd8d7e07cddf50c330a4f9cab94f3418782b
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":5,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+r0 = openat$md_new_array(0xffffffffffffff9c, &(0x7f0000000080), 0x1, 0x0)
+write$md_new_array(r0, &(0x7f00000000c0)={'md', @num=0x0}, 0x3)
+r1 = openat$binfmt(0xffffffffffffff9c, 0x0, 0x42, 0x1ff)
+close(r1)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000480)='./proc\x00', 0x1ff)
+mount(0x0, &(0x7f00000004c0)='./proc\x00', &(0x7f0000000500)='proc\x00', 0x4000, 0x0)
+r2 = openat(0xffffffffffffff9c, &(0x7f0000000540)='./proc/thread-self/fail-nth\x00', 0x2, 0x0)
+write(r2, &(0x7f0000000580)='27', 0x2)
+r3 = openat$md(0xffffffffffffff9c, &(0x7f0000000100)={'/dev/md', @num=0x0}, 0x2, 0x0)
+ioctl$SET_ARRAY_INFO(r3, 0x40480923, &(0x7f0000000140)={0x0, 0x5a, 0x0, 0x0, 0x1, 0x800, 0x0, 0x2, 0x0, 0x0, 0x0, 0x1})
+ioctl$ADD_NEW_DISK(r3, 0x40140921, &(0x7f00000001c0)={0xe, {0x1, 0x0}, 0x1, 0x206})
+ioctl$STOP_ARRAY(r3, 0x932, 0x0)
