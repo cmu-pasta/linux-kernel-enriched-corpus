@@ -1,0 +1,12 @@
+# https://syzkaller.appspot.com/bug?id=d2762f31ce58dfcb900c2db500bf361f165c07bc
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":4,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+openat(0xffffffffffffff9c, 0x0, 0x1, 0x0)
+r0 = syz_init_net_socket$bt_hci(0x1f, 0x3, 0x1)
+bind$bt_hci(r0, &(0x7f0000000000)={0x1f, 0xffff, 0x3}, 0x6)
+syz_emit_vhci(&(0x7f0000000080)=ANY=[@ANYBLOB="040e0c010310000000000060000000"], 0xf)
+syz_emit_vhci(&(0x7f00000000c0)=ANY=[@ANYBLOB="040e0e0104100001010200000000000000"], 0x11)
+sendto(r0, &(0x7f0000000180)="0d000000010001", 0x7, 0x0, 0x0, 0x0)
+sendto(r0, &(0x7f0000000200)="4a0000001100766ef3e8245f05bf8d4d037ad763e42c01", 0x17, 0x0, 0x0, 0x0)
+sendto(r0, &(0x7f0000000300)="5900000017000000000000000000000000000000000000050402010600", 0x1d, 0x0, 0x0, 0x0)
+bpf$BPF_BTF_LOAD(0x12, 0x0, 0x0)

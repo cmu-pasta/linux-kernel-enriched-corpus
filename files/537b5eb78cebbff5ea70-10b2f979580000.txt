@@ -1,0 +1,13 @@
+# https://syzkaller.appspot.com/bug?id=d4a9979e3090a13a105ad3bde8339fb623227063
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":4,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+mkdirat(0xffffffffffffff9c, &(0x7f0000000000)='./sys\x00', 0x1ff)
+mount(0x0, &(0x7f0000000000)='./sys\x00', &(0x7f0000000040)='sysfs\x00', 0x0, 0x0)
+write(0xffffffffffffffff, 0x0, 0x0)
+write(0xffffffffffffffff, 0x0, 0x0)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000200)='./sys/bus/platform/drivers/vicodec/unbind\x00', 0x1, 0x0)
+write(r0, &(0x7f0000000240)='vicodec.0\x00', 0xa)
+syz_usb_connect(0x0, 0x32, &(0x7f0000000300)=ANY=[@ANYBLOB="12010002ffffff40450580800a03010203010902200001010080320904000002ffffff000705810140000107050202400000"], 0x0)
+nanosleep(&(0x7f0000000400)={0x3}, 0x0)
+r1 = syz_open_dev$video(&(0x7f0000000500), 0x0, 0x0)
+read(r1, &(0x7f0000000600), 0x1000)

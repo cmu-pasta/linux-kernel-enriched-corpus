@@ -1,0 +1,9 @@
+# https://syzkaller.appspot.com/bug?id=cd3917b0116d68a648d5781a446319de960c8ebb
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":1,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+r0 = syz_usb_connect(0x0, 0x36, &(0x7f0000000540)=ANY=[@ANYBLOB="120100009f187620ef170372362e010203010902240001000010000904bc00029e8833000905020200020200000905820220"], 0x0)
+syz_usb_control_io$rtl8150(r0, 0x0, 0x0) (async)
+syz_usb_control_io$rtl8150(r0, 0x0, &(0x7f00000029c0)={0x2c, &(0x7f0000000080)=ANY=[@ANYBLOB="200302"], 0x0, 0x0, 0x0, 0x0}) (async, rerun: 32)
+syz_usb_control_io$uac1(r0, 0x0, &(0x7f0000002640)={0x44, &(0x7f0000000500)={0x20, 0x10, 0x2, '!k'}, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}) (async, rerun: 64)
+syz_usb_control_io(r0, 0x0, &(0x7f0000000a80)={0x44, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, &(0x7f0000000840)={0x40, 0xb, 0x2, "31fb"}, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0}) (async, rerun: 64)
+syz_usb_control_io$lan78xx(r0, 0x0, &(0x7f0000000000)={0x34, &(0x7f00000000c0)=ANY=[@ANYBLOB="001602000000f610a5520c7baf0aacbf3566f267a0b6add2c6223c3b60106fa3aeea6b7eb92cc25a39ab0e220a911b2d29dd7eb8e990f175ced2430a09cfa5a66e1dbcf73c5f2d5468f54b0ffb4eb6c80a7b870ba48e4136724ed35cd0d4ceb766a2ba0419fcafc356ba2701faf789dcbdb7580f611b064b8d3e3c03c0a6"], 0x0, 0x0, 0x0, 0x0, 0x0})
