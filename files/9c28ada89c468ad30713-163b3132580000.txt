@@ -1,0 +1,4 @@
+# https://syzkaller.appspot.com/bug?id=9be403e20b73c88662036ed906e67ad4a264d353
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"procs":1,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"callcomments":true}
+prctl$PR_SET_SECCOMP(0x4e, 0x1, 0x0)

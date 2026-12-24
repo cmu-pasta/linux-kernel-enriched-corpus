@@ -1,0 +1,9 @@
+# https://syzkaller.appspot.com/bug?id=e5ec25c5282aa2341e7429e1db5725a773782635
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":1,"slowdown":1,"sandbox":"","sandbox_arg":0,"close_fds":false,"callcomments":true}
+mkdir(&(0x7f0000000000)='config\x00', 0x1ff)
+mount(0x0, &(0x7f0000000100)='config\x00', &(0x7f0000000200)='configfs\x00', 0x0, 0x0)
+mkdir(&(0x7f0000000300)='config/usb_gadget/g1\x00', 0x1ff)
+mkdir(&(0x7f0000000500)='config/usb_gadget/g1/functions/uac2.usb0\x00', 0x1ff)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000600)='config/usb_gadget/g1/functions/uac2.usb0/c_srate\x00', 0x1, 0x0)
+write(r0, &(0x7f0000000280)="34343146302c34ca26348385ce08a647bd92671bf58ebf985e2d6c66c40d80e9ed035e909094616cac971c79389253a79efae274fed6a6e86a557165df7b120976540a6374e0bd545154d5e4913a5aab9c7c5e69182f884690b7bef3580cca69336f21df016dbb7b333cbe95a4fb", 0x6e)

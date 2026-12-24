@@ -1,0 +1,16 @@
+# https://syzkaller.appspot.com/bug?id=ee7e8796d077da07bbd5f266e26b389040f7742f
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":1,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+ftruncate(0xffffffffffffffff, 0x2007ffc)
+mkdirat(0xffffffffffffff9c, &(0x7f0000000000)='./debug\x00', 0x1ff)
+mount(0x0, &(0x7f0000000080)='./debug\x00', &(0x7f00000000c0)='debugfs\x00', 0x0, 0x0)
+llistxattr(0x0, 0x0, 0x0)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000100)='./debug/failslab/probability\x00', 0x1, 0x0)
+write(r0, &(0x7f0000000140)='1', 0x1)
+r1 = openat(0xffffffffffffff9c, &(0x7f0000000200)='./debug/failslab/times\x00', 0x1, 0x0)
+write(r1, &(0x7f0000000240)='100', 0x3)
+write(0xffffffffffffffff, 0x0, 0x0)
+mkdir(&(0x7f0000000000)='./gadget\x00', 0x1ff)
+mount(0x0, &(0x7f0000000100)='./gadget\x00', &(0x7f0000000200)='gadgetfs\x00', 0x0, 0x0)
+r2 = openat(0xffffffffffffff9c, &(0x7f0000000300)='./gadget/dummy_udc\x00', 0x2, 0x0)
+write(r2, &(0x7f0000000400)="00000000090209000101008001120100020000004000000000000000000001", 0x1f)
