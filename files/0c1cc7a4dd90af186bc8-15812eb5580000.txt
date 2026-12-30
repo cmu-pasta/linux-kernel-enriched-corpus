@@ -1,0 +1,9 @@
+# https://syzkaller.appspot.com/bug?id=eecdf90c96125c974979a5dd2a67cf5acce8608b
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"threaded":true,"repeat":true,"procs":5,"slowdown":1,"sandbox":"none","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+r0 = openat$dm_control(0xffffffffffffff9c, &(0x7f0000000800), 0x40002, 0x0)
+openat$dlm_control(0xffffffffffffff9c, 0x0, 0x105000, 0x0)
+ioctl$DM_DEV_CREATE(r0, 0xc138fd03, &(0x7f0000000840)={0x4, 0x0, 0x0, 0x138, 0x138, 0x0, 0x0, 0x8800, 0x0, 0x0, {<r1=>0x0, {'syz', 0x0, '3\x00'}}})
+ioctl$DM_TABLE_LOAD(r0, 0xc138fd09, &(0x7f0000000980)={0x4, 0x0, 0x0, 0x1a8, 0x138, 0x1, 0x0, 0x1e00, 0x0, 0x0, @by_dev={r1}, [@multipath={0x0, 0x1000, 0x0, 0x70, 'multipath\x00', {'2 pg_init_delay_msecs 10', 0x20, '0'}}]})
+r2 = openat$dm_control(0xffffffffffffff9c, &(0x7f0000000cc0), 0x80840, 0x0)
+ioctl$DM_DEV_REMOVE(r2, 0xc138fd04, &(0x7f0000000d00)={0x4, 0x0, 0x0, 0x138, 0x138, 0x0, 0x0, 0x25c01, 0x0, 0x0, @by_dev={r1}})
