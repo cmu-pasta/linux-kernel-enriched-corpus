@@ -1,0 +1,12 @@
+# https://syzkaller.appspot.com/bug?id=0c34f284254053c4316e67fa018b694fcb207b6c
+# See https://goo.gl/kgGztJ for information about syzkaller reproducers.
+#{"repeat":true,"procs":1,"slowdown":1,"sandbox":"namespace","sandbox_arg":0,"tun":true,"netdev":true,"resetnet":true,"cgroups":true,"binfmt_misc":true,"close_fds":true,"usb":true,"vhci":true,"wifi":true,"ieee802154":true,"sysctl":true,"swap":true,"tmpdir":true,"segv":true,"callcomments":true}
+mkdirat(0xffffffffffffff9c, &(0x7f0000000000)='./sys_mnt\x00', 0x1ff)
+r0 = openat(0xffffffffffffff9c, &(0x7f0000000000)='./sys_mnt\x00', 0x0, 0x0)
+r1 = fsopen(&(0x7f0000001000)='sysfs\x00', 0x0)
+fsconfig$FSCONFIG_CMD_CREATE(r1, 0x6, 0x0, 0x0, 0x0)
+r2 = fsmount(r1, 0x0, 0x0)
+move_mount(r2, 0x0, r0, 0x0, 0x44)
+syz_usb_connect(0x3, 0x4e, &(0x7f0000003000)=ANY=[@ANYBLOB="12010002000000401107500500010000000109023c0001010080fa0904000006ff00000007058e0200020007050e02000200070501020002000705030200020007058d0200020007050d02000200"], 0x0)
+r3 = openat(0xffffffffffffff9c, &(0x7f0000006000)='./sys_mnt/bus/usb/drivers/sisusb/unbind\x00', 0x1, 0x0)
+write(r3, &(0x7f0000000040)='5-1:1.0\x00', 0x8)
